@@ -1,0 +1,39 @@
+RewriteEngine On
+
+# API routes
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/(.*)$ index.php [QSA,L]
+
+# Güvenlik ayarları
+# .php dosyalarına direct access engelle
+RewriteCond %{THE_REQUEST} \s/+(.*/)?\.php[\s?] [NC]
+RewriteRule ^(.*)\.php$ - [F]
+
+# Sadece index.php'ye izin ver
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteCond %{REQUEST_FILENAME} !index.php
+RewriteCond %{REQUEST_FILENAME} \.php$
+RewriteRule . - [F]
+
+# Config ve sensitive dosyalara erişimi engelle
+<Files ~ "^(config|\.env|\.git|composer\.json|composer\.lock)">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Directory browsing'i kapat
+Options -Indexes
+
+# Cache kontrol
+<IfModule mod_expires.c>
+    ExpiresActive on
+    ExpiresByType application/json "access plus 0 seconds"
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>

@@ -1,0 +1,23 @@
+# Güvenlik için sadece belirli dosya türlerine izin ver
+<Files *>
+    Order Deny,Allow
+    Deny from all
+</Files>
+
+<FilesMatch "\.(jpg|jpeg|png|gif|webp)$">
+    Order Allow,Deny
+    Allow from all
+    
+    # Cache ayarları
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+</FilesMatch>
+
+# PHP dosyalarının çalıştırılmasını engelle
+<FilesMatch "\.php$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>

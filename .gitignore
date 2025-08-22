@@ -1,0 +1,66 @@
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Composer
+vendor/
+composer.lock
+
+# Node modules (for frontend)
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# PHP
+*.log
+error_log
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Uploaded files (keep directory structure but ignore content)
+uploads/*/
+!uploads/
+!uploads/.htaccess
+!uploads/*/.gitkeep
+
+# Test files
+test_*.php
+create_test_image.php
+simple_test.php
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Database files (if any)
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# Cache
+cache/
+
+# Config files with sensitive data (create .example versions instead)
+config/database.php
